@@ -9,7 +9,9 @@ test('visitors can open a project article from the project list and return', asy
 
   await expect(page).toHaveURL(/#\/projects\/avian-vet$/)
   await expect(page.getByRole('heading', { name: 'Avian Vet', level: 1 })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'A clinic software starting point' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'What works' })).toBeVisible()
+  await expect(page.getByText('Starter prototype; not deployed and not clinically validated.')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Verification' })).toBeVisible()
   await expect(page.getByRole('complementary', { name: 'Project details' })).toContainText('Docker Compose')
 
   await page.getByRole('link', { name: /all projects/i }).click()

@@ -9,6 +9,7 @@ export type ProjectLink = {
 export type ProjectSection = {
   heading: string
   body: string
+  items?: string[]
 }
 
 type ProjectContent = {
@@ -17,6 +18,7 @@ type ProjectContent = {
   category: string
   title: string
   description: string
+  statusNote?: string
   purpose: string
   implemented: string
   keyTechnologies: string[]
@@ -34,26 +36,47 @@ export const featuredProject: ProjectContent & { visual: 'architecture' } = {
   slug: 'avian-vet',
   category: 'FULL-STACK STARTER',
   title: 'Avian Vet',
-  description: 'A clinic software starter for appointments and patient records, with a citation-grounded care information assistant. The README describes system boundaries, safety controls, and release gates. The assistant uses a local retrieval baseline with no external model configured; the product is neither clinically validated nor deployed.',
-  purpose: 'A clinic software starter for appointment and patient-record workflows with a cited care-information assistant.',
-  implemented: 'React interface, FastAPI service, MariaDB persistence, and a local retrieval baseline. Not deployed or clinically validated.',
+  description: 'Avian Vet explores a clinic workspace for bird-patient records and general care information. The current build supports adding and listing patient records and sending care questions to a local assistant; appointment scheduling is not implemented.',
+  statusNote: 'Starter prototype; not deployed and not clinically validated.',
+  purpose: 'Explore a clinic workspace for bird-patient records and general care information.',
+  implemented: 'Add and list patient records, plus ask general care questions of a local assistant. Appointment scheduling is not implemented.',
   keyTechnologies: ['React', 'FastAPI', 'MariaDB', 'Docker Compose'],
   details: [
     {
-      heading: 'A clinic software starting point',
-      body: 'Avian Vet brings appointment and patient-record workflows together in a full-stack starter. Its architecture connects a React interface, a FastAPI service, and MariaDB, with Docker Compose and Terraform included in the project stack.',
+      heading: 'What works',
+      body: 'The patient-record workflow is limited to creating and listing records. Appointment scheduling is not implemented: the dashboard mentions appointments, but there is no appointment model, API, or interactive workflow.',
+      items: [
+        'Add a patient: the form submits a name, species, and owner name to the API. Pydantic requires values of at least one character and enforces field-length limits.',
+        'Browse patients: the page loads the patient list; the API returns up to 100 records, newest first.',
+      ],
     },
     {
-      heading: 'An assistant with explicit boundaries',
-      body: 'The care-information assistant is designed around cited information. The current setup uses a local retrieval baseline and has no external model configured, so it should not be read as a validated clinical tool.',
+      heading: 'System architecture',
+      body: 'The React/TypeScript browser sends HTTP requests to the FastAPI service using VITE_API_URL. Patient endpoints use SQLAlchemy to read and write MariaDB, whose data lives in a Docker Compose named volume. The separate assistant endpoint searches local Markdown knowledge files and returns its response to the browser; it does not read patient records.',
     },
     {
-      heading: 'Current project scope',
-      body: 'This is a starter rather than a deployed or clinically validated product. The repository documents system boundaries, safety controls, and release gates to make those limits clear.',
+      heading: 'Care-information assistant',
+      body: 'The current baseline lowercases the question, takes words of at least three letters, and ranks local Markdown files by matching-word occurrence. It returns up to two source filenames with each file’s first 500 characters as an excerpt, alongside a fixed general-information response and emergency notice. No-match questions receive no citations and a suggestion to contact the clinic. A model provider is proposed in the AI plan as future work; none is configured. Citations contain a filename and leading excerpt, rather than a query-matched passage.',
+    },
+    {
+      heading: 'Engineering decisions',
+      body: 'Two choices keep the initial system easier to inspect:',
+      items: [
+        'Patient records and general care retrieval have separate API paths; the assistant searches knowledge files rather than patient data.',
+        'Pydantic request schemas constrain required patient fields and maximum lengths before records are persisted.',
+      ],
+    },
+    {
+      heading: 'Verification',
+      body: 'The backend pytest suite checks the empty-question safety notice and the unmatched-question fallback. Frontend Playwright tests exercise adding a patient and displaying an assistant answer with a citation using mocked API responses. GitHub Actions runs backend pytest, the frontend npm test command (configured to pass when there are no unit tests), Playwright, and a production build on pull requests and pushes to main. The README documents local setup: configure the MariaDB passwords in .env, run docker compose up --build, then open the web app at localhost:5173 or API docs at localhost:8000/docs.',
     },
   ],
-  technologies: ['React', 'TypeScript', 'FastAPI', 'MariaDB', 'Docker Compose', 'Terraform'],
-  links: [{ label: 'Review source, architecture & scope', href: 'https://github.com/fcortesnila/avian-vet' }],
+  technologies: ['React', 'TypeScript', 'FastAPI', 'MariaDB', 'Docker Compose', 'Terraform (deployment stub)'],
+  links: [
+    { label: 'Review source, architecture & scope', href: 'https://github.com/fcortesnila/avian-vet' },
+    { label: 'README & local setup', href: 'https://github.com/fcortesnila/avian-vet#readme' },
+    { label: 'GitHub Actions CI workflow', href: 'https://github.com/fcortesnila/avian-vet/blob/main/.github/workflows/ci.yml' },
+  ],
   visual: 'architecture',
 }
 

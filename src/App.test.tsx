@@ -27,7 +27,7 @@ describe('portfolio routes', () => {
     fireEvent.click(screen.getByRole('link', { name: 'Explore featured project: Avian Vet' }))
 
     expect(window.location.hash).toBe('#/projects/avian-vet')
-    expect(screen.getByRole('heading', { name: 'A clinic software starting point' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'What works' })).toBeInTheDocument()
   })
 
   it('navigates to the experience section with the router', () => {
@@ -104,7 +104,14 @@ describe('portfolio routes', () => {
 
     expect(window.location.hash).toBe('#/projects/avian-vet')
     expect(screen.getByRole('heading', { name: 'Avian Vet' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'A clinic software starting point' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'What works' })).toBeInTheDocument()
+    expect(screen.getByText(/Appointment scheduling is not implemented/)).toBeInTheDocument()
+    expect(screen.getByText('Starter prototype; not deployed and not clinically validated.')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'System architecture' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Care-information assistant' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Engineering decisions' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Verification' })).toBeInTheDocument()
+    expect(within(screen.getByRole('article')).getByRole('link', { name: 'README & local setup' })).toHaveAttribute('href', 'https://github.com/fcortesnila/avian-vet#readme')
     expect(screen.getByRole('link', { name: /all projects/i })).toHaveAttribute('href', '#/projects')
   })
 

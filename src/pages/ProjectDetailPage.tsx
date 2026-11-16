@@ -20,6 +20,7 @@ function ProjectDetailPage() {
         <p className="project-label"><span className="project-index">{project.number}</span> {project.category}</p>
         <h1>{project.title}</h1>
         <p className="project-detail-intro">{project.description}</p>
+        {project.statusNote && <p className="project-status-note"><span>Status / </span>{project.statusNote}</p>}
         <div aria-label="Technologies used" className="tag-list">
           {project.technologies.map((technology) => <span key={technology}>{technology}</span>)}
         </div>
@@ -37,6 +38,7 @@ function ProjectDetailPage() {
               <section key={section.heading}>
                 <h2>{section.heading}</h2>
                 <p>{section.body}</p>
+                {section.items && <ul>{section.items.map((item) => <li key={item}>{item}</li>)}</ul>}
               </section>
             ))}
             <div className="project-article-links">
