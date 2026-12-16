@@ -1,8 +1,10 @@
+import { useEffect } from 'react'
 import { Link, useParams } from 'react-router'
 import Arrow from '../components/Arrow'
 import FeaturedProjectVisual from '../components/FeaturedProjectVisual'
 import ProjectVisual from '../components/ProjectVisual'
 import { featuredProject, projects } from '../data/projects'
+import { getProjectDestinationType, trackEvent } from '../utils/analytics'
 import NotFoundPage from './NotFoundPage'
 
 const projectEntries = [featuredProject, ...projects]
@@ -10,6 +12,11 @@ const projectEntries = [featuredProject, ...projects]
 function ProjectDetailPage() {
   const { slug } = useParams()
   const project = projectEntries.find((entry) => entry.slug === slug)
+  const projectSlug = project?.slug
+
+  useEffect(() => {
+    if (projectSlug) trackEvent('project_detail_open', { project_slug: projectSlug })
+  }, [projectSlug])
 
   if (!project) return <NotFoundPage />
 
@@ -43,7 +50,7 @@ function ProjectDetailPage() {
             ))}
             <div className="project-article-links">
               {project.links.map((link) => (
-                <a className="project-link" href={link.href} key={link.href} rel="noreferrer" target="_blank">
+                <a className="project-link" href={link.href} key={link.href} onClick={() => trackEvent('project_outbound_click', { project_slug: project.slug, destination_type: getProjectDestinationType(link.href) })} rel="noreferrer" target="_blank">
                   {link.label} <Arrow />
                 </a>
               ))}
@@ -57,7 +64,7 @@ function ProjectDetailPage() {
           <h2>Built with</h2>
           <ul>{project.technologies.map((technology) => <li key={technology}>{technology}</li>)}</ul>
           {project.links.map((link) => (
-            <a className="project-link" href={link.href} key={link.href} rel="noreferrer" target="_blank">
+            <a className="project-link" href={link.href} key={link.href} onClick={() => trackEvent('project_outbound_click', { project_slug: project.slug, destination_type: getProjectDestinationType(link.href) })} rel="noreferrer" target="_blank">
               {link.label} <Arrow />
             </a>
           ))}

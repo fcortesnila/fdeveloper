@@ -3,12 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import Arrow from './Arrow'
 import BrandLogo from './BrandLogo'
 import { featuredProject, projects } from '../data/projects'
-
-declare global {
-  interface Window {
-    gtag: (...args: unknown[]) => void
-  }
-}
+import { observeAnalyticsSections, trackEvent } from '../utils/analytics'
 
 const navigationItems = [
   { label: 'Projects', to: '/projects' },
@@ -42,12 +37,14 @@ function SiteLayout() {
   useEffect(() => {
     if (!import.meta.env.PROD) return
 
-    window.gtag('event', 'page_view', {
+    trackEvent('page_view', {
       page_path: `${location.pathname}${location.search}`,
       page_location: window.location.href,
       page_title: document.title,
     })
   }, [location.pathname, location.search])
+
+  useEffect(() => observeAnalyticsSections(`${location.pathname}${location.search}`), [location.pathname, location.search])
 
   return (
     <div className="site-shell">
@@ -58,7 +55,10 @@ function SiteLayout() {
         </button>
         <nav aria-label="Main navigation" className={menuOpen ? 'main-nav is-open' : 'main-nav'}>
           {navigationItems.map((item) => <NavLink key={item.to} to={item.to} onClick={() => setMenuOpen(false)} className={({ isActive }) => isActive ? 'active' : ''}>{item.label}</NavLink>)}
-          <NavLink className={({ isActive }) => `nav-contact${isActive ? ' active' : ''}`} to="/contact" onClick={() => setMenuOpen(false)}>Get in touch <Arrow /></NavLink>
+          <NavLink className={({ isActive }) => `nav-contact${isActive ? ' active' : ''}`} to="/contact" onClick={() => {
+            setMenuOpen(false)
+            trackEvent('contact_click', { placement: 'site_navigation', method: 'contact_page' })
+          }}>Get in touch <Arrow /></NavLink>
         </nav>
       </header>
 

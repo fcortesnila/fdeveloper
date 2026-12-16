@@ -1,10 +1,12 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
 
 afterEach(() => {
   cleanup()
   window.location.hash = ''
+  window.gtag = undefined
+  vi.unstubAllEnvs()
 })
 
 describe('portfolio routes', () => {
@@ -28,6 +30,37 @@ describe('portfolio routes', () => {
 
     expect(window.location.hash).toBe('#/projects/avian-vet')
     expect(screen.getByRole('heading', { name: 'What works' })).toBeInTheDocument()
+  })
+
+  it('tracks project detail visits and outbound project links', () => {
+    vi.stubEnv('PROD', true)
+    const gtag = vi.fn()
+    window.gtag = gtag
+    render(<App />)
+
+    fireEvent.click(screen.getByRole('link', { name: 'Explore featured project: Avian Vet' }))
+    expect(gtag).toHaveBeenCalledWith('event', 'project_detail_open', { project_slug: 'avian-vet' })
+
+    fireEvent.click(screen.getByRole('link', { name: /all projects/i }))
+    fireEvent.click(screen.getByRole('link', { name: 'Open Phone Book' }))
+    expect(gtag).toHaveBeenCalledWith('event', 'project_outbound_click', {
+      project_slug: 'phone-book',
+      destination_type: 'demo',
+    })
+  })
+
+  it('tracks contact calls to action with their placement', () => {
+    vi.stubEnv('PROD', true)
+    const gtag = vi.fn()
+    window.gtag = gtag
+    render(<App />)
+
+    fireEvent.click(screen.getByRole('link', { name: /Let’s connect/ }))
+
+    expect(gtag).toHaveBeenCalledWith('event', 'contact_click', {
+      placement: 'home_hero',
+      method: 'contact_page',
+    })
   })
 
   it('navigates to the experience section with the router', () => {
