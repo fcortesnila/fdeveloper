@@ -4,6 +4,12 @@ import Arrow from './Arrow'
 import BrandLogo from './BrandLogo'
 import { featuredProject, projects } from '../data/projects'
 
+declare global {
+  interface Window {
+    gtag: (...args: unknown[]) => void
+  }
+}
+
 const navigationItems = [
   { label: 'Projects', to: '/projects' },
   { label: 'Experience', to: '/experience' },
@@ -32,6 +38,16 @@ function SiteLayout() {
     const routeName = routeTitles[location.pathname] ?? project?.title ?? location.pathname.slice(1)
     document.title = `${routeName} | Fernando Cortes Nila — Full-Stack Software Developer`
   }, [location.pathname])
+
+  useEffect(() => {
+    if (!import.meta.env.PROD) return
+
+    window.gtag('event', 'page_view', {
+      page_path: `${location.pathname}${location.search}`,
+      page_location: window.location.href,
+      page_title: document.title,
+    })
+  }, [location.pathname, location.search])
 
   return (
     <div className="site-shell">
