@@ -63,6 +63,30 @@ describe('portfolio routes', () => {
     })
   })
 
+  it('tracks one page view with a readable title for each hash route', () => {
+    vi.stubEnv('PROD', true)
+    const gtag = vi.fn()
+    window.gtag = gtag
+    render(<App />)
+
+    const navigation = within(screen.getByRole('navigation', { name: 'Main navigation' }))
+    fireEvent.click(navigation.getByRole('link', { name: 'Experience' }))
+    fireEvent.click(navigation.getByRole('link', { name: 'About' }))
+    fireEvent.click(navigation.getByRole('link', { name: /get in touch/i }))
+
+    const pageViews = gtag.mock.calls
+      .filter(([type, eventName]) => type === 'event' && eventName === 'page_view')
+      .map(([, , parameters]) => parameters)
+
+    expect(pageViews).toHaveLength(4)
+    expect(pageViews.map(({ page_path, page_title }) => [page_path, page_title])).toEqual([
+      ['/', 'Home | Fernando Cortes Nila — Full-Stack Software Developer'],
+      ['/experience', 'Experience | Fernando Cortes Nila — Full-Stack Software Developer'],
+      ['/about', 'About | Fernando Cortes Nila — Full-Stack Software Developer'],
+      ['/contact', 'Contact | Fernando Cortes Nila — Full-Stack Software Developer'],
+    ])
+  })
+
   it('navigates to the experience section with the router', () => {
     render(<App />)
 

@@ -14,9 +14,9 @@ const navigationItems = [
 const routeTitles: Record<string, string> = {
   '/': 'Home',
   '/projects': 'Projects',
-  '/experience': 'experience',
-  '/about': 'about',
-  '/contact': 'contact',
+  '/experience': 'Experience',
+  '/about': 'About',
+  '/contact': 'Contact',
 }
 
 const currentYear = new Date().getFullYear()
