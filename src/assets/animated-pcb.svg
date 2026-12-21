@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 520" role="img" aria-labelledby="title">
+<title id="title">Animated full-stack circuit board</title>
+<defs>
+<pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#303b31" stroke-width=".7"/></pattern>
+<linearGradient id="board" x2="1" y2="1"><stop stop-color="#19241b"/><stop offset="1" stop-color="#101611"/></linearGradient>
+<linearGradient id="metal" x2="0" y2="1"><stop stop-color="#26352a"/><stop offset="1" stop-color="#151e17"/></linearGradient>
+<filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<style>
+.pcb-outline{fill:url(#board);stroke:#526052;stroke-width:2}
+.pcb-trace{fill:none;stroke:#68866b;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pcb-trace-accent{stroke:#f09a70}
+.pcb-pad{fill:#101611;stroke:#8fc49a;stroke-width:2}
+.pcb-component,.pcb-dev-module,.pcb-chip{font-family:ui-monospace,Consolas,monospace;fill:#edf1e7;font-size:11px}
+.pcb-component rect,.module-body,.chip-body{fill:url(#metal);stroke:#526a53;stroke-width:1.5}
+.pcb-component path,.module-pin,.chip-pin{fill:none;stroke:#8fc49a;stroke-width:3}
+.module-name{fill:#8fc49a;font-size:11px;letter-spacing:1px}
+.module-id{fill:#edf1e7;font-size:12px}
+.chip-body{stroke:#8fc49a;stroke-width:2}
+.chip-inset{fill:#19241b;stroke:#526052}
+.chip-mark{fill:#b1dbad;font-size:29px;font-weight:700;letter-spacing:3px}
+.chip-label{fill:#8fc49a;font-size:13px;letter-spacing:2px}
+.chip-pin-one,.led-core{fill:#f09a70}
+.pcb-led circle:first-child{fill:#19241b;stroke:#f09a70;stroke-width:2}
+.led-core{filter:url(#glow);animation:blink 2s ease-in-out infinite}
+.screw{fill:#101611;stroke:#526052;stroke-width:2}
+.pulse{fill:none;stroke:#b1dbad;stroke-width:3;stroke-linecap:round;stroke-dasharray:7 93;filter:url(#glow);animation:travel 3s linear infinite}
+@keyframes travel{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes blink{0%,100%{opacity:.5}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.pulse,.led-core{animation:none}.pulse{opacity:0}}
+</style></defs>
+<rect class="pcb-outline" x="40" y="50" width="520" height="418" rx="18"/>
+<rect x="44" y="54" width="512" height="410" rx="15" fill="url(#grid)" opacity=".65"/>
+
+<path class="pcb-trace" d="M200 180h5m-5 10h5m-5 10h5m-5 10h5m190-30h5m-5 10h5m-5 10h5m-5 10h5M200 278h5m-5 10h5m-5 10h5m-5 10h5m190-30h5m-5 10h5m-5 10h5m-5 10h5"/>
+<path class="pcb-trace" d="M122 124V130H62V180H70"/>
+<path class="pcb-trace" d="M490 101V146H406V180H412"/>
+<path class="pcb-trace" d="M156 124V130H184V108H282V96H364V88H410"/>
+<path class="pcb-trace" d="M300 341V394H210V420"/>
+<path class="pcb-trace" d="M530 298H546V381H488"/>
+<path class="pcb-trace" d="M70 298H54V360H48"/>
+<path class="pcb-trace" d="M220 190H200V180H188"/>
+<path class="pcb-trace" d="M220 288H200V298H188"/>
+<path class="pcb-trace" d="M380 190H395V180H412"/>
+<path class="pcb-trace" d="M380 288H395V298H412"/>
+<path class="pcb-trace pcb-trace-accent" d="M198 170H200V180H188M400 170H406V180H412M510 130V146H490M110 348H92"/>
+<g class="pcb-pad">
+<circle cx="90" cy="130" r="9"/>
+<circle cx="184" cy="108" r="4"/>
+<circle cx="198" cy="170" r="4"/>
+<circle cx="400" cy="170" r="4"/>
+<circle cx="448" cy="146" r="4"/>
+<circle cx="510" cy="130" r="9"/>
+<circle cx="488" cy="381" r="4"/>
+<circle cx="210" cy="420" r="9"/>
+<circle cx="410" cy="88" r="9"/>
+<circle cx="110" cy="348" r="4"/>
+</g><g class="pcb-component"><rect x="86" y="82" width="72" height="42" rx="4"/><path d="M98 82V72m12 10V72m12 10V72m12 10V72m12 10V72"/><text x="104" y="108">R1</text></g>
+<g class="pcb-component"><path d="M470 101h40m-30-10v20m20-20v20"/><text x="480" y="82">C1</text></g>
+<g class="pcb-dev-module"><text class="module-name" text-anchor="middle" x="132" y="165">FRONTEND</text><rect class="module-body" x="76" y="173" width="112" height="38" rx="4"/>
+<path class="module-pin" d="M70 180h6 M188 180h6"/>
+<path class="module-pin" d="M70 190h6 M188 190h6"/>
+<path class="module-pin" d="M70 200h6 M188 200h6"/>
+<path class="module-pin" d="M70 210h6 M188 210h6"/>
+<text class="module-id" text-anchor="middle" x="132" y="198">U2</text></g>
+<g class="pcb-dev-module"><text class="module-name" text-anchor="middle" x="132" y="263">DATA</text><rect class="module-body" x="76" y="271" width="112" height="38" rx="4"/>
+<path class="module-pin" d="M70 278h6 M188 278h6"/>
+<path class="module-pin" d="M70 288h6 M188 288h6"/>
+<path class="module-pin" d="M70 298h6 M188 298h6"/>
+<path class="module-pin" d="M70 308h6 M188 308h6"/>
+<text class="module-id" text-anchor="middle" x="132" y="296">U3</text></g>
+<g class="pcb-dev-module"><text class="module-name" text-anchor="middle" x="468" y="165">API</text><rect class="module-body" x="412" y="173" width="112" height="38" rx="4"/>
+<path class="module-pin" d="M406 180h6 M524 180h6"/>
+<path class="module-pin" d="M406 190h6 M524 190h6"/>
+<path class="module-pin" d="M406 200h6 M524 200h6"/>
+<path class="module-pin" d="M406 210h6 M524 210h6"/>
+<text class="module-id" text-anchor="middle" x="468" y="198">U4</text></g>
+<g class="pcb-dev-module"><text class="module-name" text-anchor="middle" x="468" y="263">TESTS</text><rect class="module-body" x="412" y="271" width="112" height="38" rx="4"/>
+<path class="module-pin" d="M406 278h6 M524 278h6"/>
+<path class="module-pin" d="M406 288h6 M524 288h6"/>
+<path class="module-pin" d="M406 298h6 M524 298h6"/>
+<path class="module-pin" d="M406 308h6 M524 308h6"/>
+<text class="module-id" text-anchor="middle" x="468" y="296">U5</text></g>
+<g class="pcb-component"><rect x="48" y="341" width="36" height="38" rx="3"/><path d="M84 348h8m-8 12h8m-8 12h8"/><text x="54" y="365">J1</text></g>
+<g class="pcb-chip"><rect class="chip-body" x="220" y="154" width="160" height="172" rx="10"/><rect class="chip-inset" x="246" y="181" width="108" height="118" rx="4"/>
+<path class="chip-pin" d="M240 139v15 M240 326v15"/>
+<path class="chip-pin" d="M260 139v15 M260 326v15"/>
+<path class="chip-pin" d="M280 139v15 M280 326v15"/>
+<path class="chip-pin" d="M300 139v15 M300 326v15"/>
+<path class="chip-pin" d="M320 139v15 M320 326v15"/>
+<path class="chip-pin" d="M340 139v15 M340 326v15"/>
+<path class="chip-pin" d="M360 139v15 M360 326v15"/>
+<path class="chip-pin" d="M205 180h15 M380 180h15"/>
+<path class="chip-pin" d="M205 190h15 M380 190h15"/>
+<path class="chip-pin" d="M205 200h15 M380 200h15"/>
+<path class="chip-pin" d="M205 210h15 M380 210h15"/>
+<path class="chip-pin" d="M205 230h15 M380 230h15"/>
+<path class="chip-pin" d="M205 250h15 M380 250h15"/>
+<path class="chip-pin" d="M205 278h15 M380 278h15"/>
+<path class="chip-pin" d="M205 288h15 M380 288h15"/>
+<path class="chip-pin" d="M205 298h15 M380 298h15"/>
+<path class="chip-pin" d="M205 308h15 M380 308h15"/>
+<text class="chip-mark" text-anchor="middle" x="300" y="230">FCN</text><text class="chip-label" text-anchor="middle" x="300" y="256">FULL-STACK</text><circle class="chip-pin-one" cx="350" cy="181" r="4"/></g>
+<g class="pcb-component pcb-led"><circle cx="488" cy="398" r="17"/><circle class="led-core" cx="488" cy="398" r="6"/><text x="465" y="432">D1</text></g><g class="screw">
+<circle cx="66" cy="76" r="7"/><path d="M63 76h6" stroke="#526052"/>
+<circle cx="534" cy="76" r="7"/><path d="M531 76h6" stroke="#526052"/>
+<circle cx="66" cy="442" r="7"/><path d="M63 442h6" stroke="#526052"/>
+<circle cx="534" cy="442" r="7"/><path d="M531 442h6" stroke="#526052"/>
+</g>
+<path class="pulse" pathLength="100" d="M122 124V130H62V180H70" style="animation-delay:-0.00s"/>
+<path class="pulse" pathLength="100" d="M490 101V146H406V180H412" style="animation-delay:-0.37s"/>
+<path class="pulse" pathLength="100" d="M156 124V130H184V108H282V96H364V88H410" style="animation-delay:-0.74s"/>
+<path class="pulse" pathLength="100" d="M300 341V394H210V420" style="animation-delay:-1.11s"/>
+<path class="pulse" pathLength="100" d="M530 298H546V381H488" style="animation-delay:-1.48s"/>
+<path class="pulse" pathLength="100" d="M70 298H54V360H48" style="animation-delay:-1.85s"/>
+<path class="pulse" pathLength="100" d="M220 190H200v-10h-12" style="animation-delay:-2.22s"/>
+<path class="pulse" pathLength="100" d="M220 288H200V298H188" style="animation-delay:-2.59s"/>
+<path class="pulse" pathLength="100" d="M380 190H395V180H412" style="animation-delay:-2.96s"/>
+<path class="pulse" pathLength="100" d="M380 288H395V298H412" style="animation-delay:-3.33s"/>
+</svg>

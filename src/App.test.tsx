@@ -14,12 +14,9 @@ describe('portfolio routes', () => {
     render(<App />)
 
     expect(screen.getByRole('heading', { name: /full-stack software/i })).toBeInTheDocument()
-    expect(screen.getByRole('img', { name: /PCB-inspired circuit board with a central microcontroller/i })).toBeInTheDocument()
-    expect(screen.getByText('FCN')).toBeInTheDocument()
-    expect(screen.getByText('FRONTEND')).toBeInTheDocument()
-    expect(screen.getByText('API')).toBeInTheDocument()
-    expect(screen.getByText('DATA')).toBeInTheDocument()
-    expect(screen.getByText('TESTS')).toBeInTheDocument()
+    const heroArtwork = screen.getByRole('img', { name: /PCB-inspired circuit board with a central microcontroller/i })
+    expect(heroArtwork).toBeInTheDocument()
+    expect(heroArtwork.querySelector('img')).toHaveAttribute('src', expect.stringContaining('animated-pcb'))
     expect(screen.getByRole('navigation', { name: 'Main navigation' })).toBeInTheDocument()
   })
 
