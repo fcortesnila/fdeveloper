@@ -49,7 +49,10 @@ function ProjectDetailPage() {
                 {section.diagram && (
                   <figure className="project-diagram">
                     <img alt={section.diagram.alt} src={section.diagram.src} />
-                    <figcaption>{section.diagram.caption}</figcaption>
+                    <figcaption>
+                      <span>{section.diagram.caption}</span>
+                      <a aria-label={`Open full-size ${section.heading} diagram in a new tab`} className="project-fullsize-link" href={section.diagram.src} rel="noopener noreferrer" target="_blank">View full-size</a>
+                    </figcaption>
                   </figure>
                 )}
               </section>

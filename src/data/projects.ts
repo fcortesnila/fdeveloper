@@ -1,5 +1,5 @@
 import architectureDiagram from '../assets/avian-vet-architecture.svg'
-import assistantFlowDiagram from '../assets/avian-vet-assistant-flow.svg'
+import assistantFlowDiagram from '../assets/avian-vet-assistant-flow.svg?no-inline'
 import patientFlowDiagram from '../assets/avian-vet-patient-flow.svg'
 
 export type ProjectVisualType = 'contacts' | 'api' | 'game' | 'rag' | 'scoop'
@@ -45,8 +45,8 @@ export const featuredProject: ProjectContent & { visual: 'architecture' } = {
   slug: 'avian-vet',
   category: 'FULL-STACK STARTER',
   title: 'Avian Vet',
-  description: 'Avian Vet explores a clinic workspace for bird-patient records and general care information. The current build supports adding and listing patient records and sending care questions to a local assistant; appointment scheduling is not implemented.',
-  statusNote: 'Starter prototype; not deployed and not clinically validated.',
+  description: 'A clinic workspace for adding and browsing bird-patient records, with care questions handled through separate local reference retrieval.',
+  statusNote: 'Starter prototype; scheduling is not implemented, and it is not deployed or clinically validated.',
   purpose: 'Explore a clinic workspace for bird-patient records and general care information.',
   implemented: 'Add and list patient records, plus ask general care questions of a local assistant. Appointment scheduling is not implemented.',
   keyTechnologies: ['React', 'FastAPI', 'MariaDB', 'Docker Compose'],
