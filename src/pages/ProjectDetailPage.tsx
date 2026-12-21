@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { Link, useParams } from 'react-router'
 import Arrow from '../components/Arrow'
-import FeaturedProjectVisual from '../components/FeaturedProjectVisual'
+import AvianVetScreenshots from '../components/AvianVetScreenshots'
 import ProjectVisual from '../components/ProjectVisual'
 import { featuredProject, projects } from '../data/projects'
 import { getProjectDestinationType, trackEvent } from '../utils/analytics'
@@ -37,7 +37,7 @@ function ProjectDetailPage() {
         <article className="project-article">
           <div className="project-detail-visual">
             {project.visual === 'architecture'
-              ? <FeaturedProjectVisual />
+              ? <AvianVetScreenshots />
               : <ProjectVisual type={project.visual} />}
           </div>
           <div className="project-article-copy">
@@ -46,6 +46,12 @@ function ProjectDetailPage() {
                 <h2>{section.heading}</h2>
                 <p>{section.body}</p>
                 {section.items && <ul>{section.items.map((item) => <li key={item}>{item}</li>)}</ul>}
+                {section.diagram && (
+                  <figure className="project-diagram">
+                    <img alt={section.diagram.alt} src={section.diagram.src} />
+                    <figcaption>{section.diagram.caption}</figcaption>
+                  </figure>
+                )}
               </section>
             ))}
             <div className="project-article-links">

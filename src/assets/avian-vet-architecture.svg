@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 680" role="img" aria-labelledby="title description">
+  <title id="title">Avian Vet system architecture</title>
+  <desc id="description">A React and TypeScript browser app connects to FastAPI. Patient requests are validated with Pydantic, persisted through SQLAlchemy to MariaDB, while care questions use a separate local Markdown retrieval path.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#a8c47b"/>
+    </marker>
+  </defs>
+  <rect width="960" height="680" rx="14" fill="#111b15"/>
+  <text x="40" y="52" fill="#d4e58e" font-family="Inter,Segoe UI,sans-serif" font-size="21" font-weight="700" letter-spacing="2">AVIAN VET / SYSTEM ARCHITECTURE</text>
+
+  <rect x="40" y="100" width="270" height="120" rx="10" fill="#1d2c22" stroke="#526a53"/>
+  <text x="64" y="135" fill="#a8c47b" font-family="Inter,Segoe UI,sans-serif" font-size="16" font-weight="700" letter-spacing="1.5">FRONTEND</text>
+  <text x="64" y="170" fill="#f3f4e8" font-family="Inter,Segoe UI,sans-serif" font-size="23" font-weight="600">React + TypeScript</text>
+  <text x="64" y="198" fill="#bac3b7" font-family="Inter,Segoe UI,sans-serif" font-size="17">Patient records / care questions</text>
+
+  <rect x="390" y="100" width="270" height="120" rx="10" fill="#1d2c22" stroke="#8ca66d" stroke-width="2"/>
+  <text x="414" y="135" fill="#d4e58e" font-family="Inter,Segoe UI,sans-serif" font-size="16" font-weight="700" letter-spacing="1.5">API SERVICE</text>
+  <text x="414" y="170" fill="#f3f4e8" font-family="Inter,Segoe UI,sans-serif" font-size="25" font-weight="600">FastAPI</text>
+  <text x="414" y="198" fill="#bac3b7" font-family="Inter,Segoe UI,sans-serif" font-size="17">Patient API / care assistant route</text>
+
+  <path d="M310 160h80" fill="none" stroke="#a8c47b" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="321" y="144" fill="#bac3b7" font-family="Inter,Segoe UI,sans-serif" font-size="15">HTTP / JSON</text>
+
+  <path d="M525 220v48H175v32" fill="none" stroke="#a8c47b" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="202" y="255" fill="#bac3b7" font-family="Inter,Segoe UI,sans-serif" font-size="15">patient endpoints</text>
+  <path d="M525 220v112" fill="none" stroke="#a8c47b" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="544" y="280" fill="#bac3b7" font-family="Inter,Segoe UI,sans-serif" font-size="15">care questions</text>
+
+  <rect x="40" y="300" width="270" height="90" rx="9" fill="#1d2c22" stroke="#526a53"/>
+  <text x="64" y="337" fill="#d4e58e" font-family="Inter,Segoe UI,sans-serif" font-size="21" font-weight="600">Pydantic</text>
+  <text x="64" y="367" fill="#bac3b7" font-family="Inter,Segoe UI,sans-serif" font-size="16">Validates required fields and lengths</text>
+
+  <rect x="40" y="420" width="270" height="90" rx="9" fill="#1d2c22" stroke="#526a53"/>
+  <text x="64" y="457" fill="#d4e58e" font-family="Inter,Segoe UI,sans-serif" font-size="21" font-weight="600">SQLAlchemy</text>
+  <text x="64" y="487" fill="#bac3b7" font-family="Inter,Segoe UI,sans-serif" font-size="16">Reads and writes patient records</text>
+
+  <rect x="40" y="540" width="270" height="90" rx="9" fill="#26372b" stroke="#8ca66d"/>
+  <text x="64" y="577" fill="#f3f4e8" font-family="Inter,Segoe UI,sans-serif" font-size="21" font-weight="600">MariaDB</text>
+  <text x="64" y="607" fill="#bac3b7" font-family="Inter,Segoe UI,sans-serif" font-size="16">Docker Compose named volume</text>
+  <path d="M175 390v30" fill="none" stroke="#a8c47b" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M175 510v30" fill="none" stroke="#a8c47b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="390" y="332" width="270" height="120" rx="9" fill="#1d2c22" stroke="#526a53"/>
+  <text x="414" y="371" fill="#d4e58e" font-family="Inter,Segoe UI,sans-serif" font-size="20" font-weight="600">Local Markdown files</text>
+  <text x="414" y="404" fill="#bac3b7" font-family="Inter,Segoe UI,sans-serif" font-size="16">Word-match care retrieval</text>
+  <text x="414" y="430" fill="#bac3b7" font-family="Inter,Segoe UI,sans-serif" font-size="16">No model provider configured</text>
+
+  <path d="M40 650h620" stroke="#3b4e3e"/>
+  <text x="40" y="670" fill="#bac3b7" font-family="Inter,Segoe UI,sans-serif" font-size="16">The assistant path is separate and does not access patient records.</text>
+</svg>

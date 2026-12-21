@@ -144,8 +144,15 @@
 .project-detail-aside li{padding:6px 8px;border:1px solid #3a493b;color:#c0d3bd;font-family:var(--mono);font-size:9px}
 .project-detail-aside .project-link{margin-top:22px;padding-top:0}
 .project-detail-link{margin-top:16px;padding-top:0}
+.avian-screenshot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:14px;padding:18px;background:#0d1712}
+.avian-screenshot-grid figure{min-width:0;margin:0}
+.avian-screenshot-grid img{display:block;width:100%;height:auto;border:1px solid #354538}
+.avian-screenshot-grid figcaption{margin-top:8px;color:#aab8a7;font-size:10px;line-height:1.5}
+.project-diagram{margin:22px 0 0;padding:14px;border:1px solid #364637;background:#111b15}
+.project-diagram img{display:block;width:100%;height:auto}
+.project-diagram figcaption{margin-top:10px;color:#aab8a7;font-size:11px;line-height:1.6}
 @media(max-width:900px){.project-detail-grid{grid-template-columns:minmax(0,1fr) 220px;gap:20px}.project-article-copy{padding:30px}}
-@media(max-width:620px){.project-backlink{margin-bottom:25px}.project-detail-header{margin-bottom:28px}.project-detail-header h1{font-size:clamp(2.6rem,12vw,3.8rem)}.project-detail-intro{font-size:13px}.project-detail-grid{grid-template-columns:1fr}.project-detail-aside{position:static;grid-row:1}.project-detail-visual .project-visual,.project-detail-visual .mini-project-visual{min-height:220px}.project-detail-visual .mini-project-visual{padding:30px 20%}.project-article-copy{padding:25px 22px 30px}.project-article-copy h2{font-size:19px}}
+@media(max-width:620px){.project-backlink{margin-bottom:25px}.project-detail-header{margin-bottom:28px}.project-detail-header h1{font-size:clamp(2.6rem,12vw,3.8rem)}.project-detail-intro{font-size:13px}.project-detail-grid{grid-template-columns:1fr}.project-detail-aside{position:static;grid-row:1}.project-detail-visual .project-visual,.project-detail-visual .mini-project-visual{min-height:220px}.project-detail-visual .mini-project-visual{padding:30px 20%}.avian-screenshot-grid{gap:8px;padding:10px}.avian-screenshot-grid figcaption{font-size:8px}.project-diagram{padding:9px}.project-article-copy{padding:25px 22px 30px}.project-article-copy h2{font-size:19px}}
 
 .project-quick-read{display:grid;width:100%;gap:0;margin:8px 0 0}
 .project-quick-read>div{padding:11px 0;border-top:1px solid var(--line)}

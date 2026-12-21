@@ -1,3 +1,7 @@
+import architectureDiagram from '../assets/avian-vet-architecture.svg'
+import assistantFlowDiagram from '../assets/avian-vet-assistant-flow.svg'
+import patientFlowDiagram from '../assets/avian-vet-patient-flow.svg'
+
 export type ProjectVisualType = 'contacts' | 'api' | 'game' | 'rag' | 'scoop'
 
 export type ProjectLink = {
@@ -10,6 +14,11 @@ export type ProjectSection = {
   heading: string
   body: string
   items?: string[]
+  diagram?: {
+    src: string
+    alt: string
+    caption: string
+  }
 }
 
 type ProjectContent = {
@@ -49,14 +58,29 @@ export const featuredProject: ProjectContent & { visual: 'architecture' } = {
         'Add a patient: the form submits a name, species, and owner name to the API. Pydantic requires values of at least one character and enforces field-length limits.',
         'Browse patients: the page loads the patient list; the API returns up to 100 records, newest first.',
       ],
+      diagram: {
+        src: patientFlowDiagram,
+        alt: 'Patient record flow from the browser through FastAPI validation and SQLAlchemy to MariaDB, with a separate read path back to the patient list.',
+        caption: 'Patient creation and listing use separate API requests to persist and retrieve records.',
+      },
     },
     {
       heading: 'System architecture',
       body: 'The React/TypeScript browser sends HTTP requests to the FastAPI service using VITE_API_URL. Patient endpoints use SQLAlchemy to read and write MariaDB, whose data lives in a Docker Compose named volume. The separate assistant endpoint searches local Markdown knowledge files and returns its response to the browser; it does not read patient records.',
+      diagram: {
+        src: architectureDiagram,
+        alt: 'System architecture connecting the React and TypeScript frontend to FastAPI, Pydantic, SQLAlchemy, MariaDB, and a separate local Markdown retrieval path.',
+        caption: 'Patient persistence and care-information retrieval are separate paths.',
+      },
     },
     {
       heading: 'Care-information assistant',
       body: 'The current baseline lowercases the question, takes words of at least three letters, and ranks local Markdown files by matching-word occurrence. It returns up to two source filenames with each file’s first 500 characters as an excerpt, alongside a fixed general-information response and emergency notice. No-match questions receive no citations and a suggestion to contact the clinic. A model provider is proposed in the AI plan as future work; none is configured. Citations contain a filename and leading excerpt, rather than a query-matched passage.',
+      diagram: {
+        src: assistantFlowDiagram,
+        alt: 'Care question flow through lowercase tokenization, local Markdown matching, source excerpts, and a fixed general-information response.',
+        caption: 'The current assistant uses local word matching; it does not call a model or inspect patient data.',
+      },
     },
     {
       heading: 'Engineering decisions',

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" role="img" aria-labelledby="title description">
+  <title id="title">Avian Vet patient record flow</title>
+  <desc id="description">Patient creation flows from the React form through FastAPI and Pydantic validation to SQLAlchemy and MariaDB. Listing reads patient records back through SQLAlchemy and FastAPI to the browser.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#a8c47b"/>
+    </marker>
+  </defs>
+  <rect width="960" height="450" rx="14" fill="#111b15"/>
+  <text x="24" y="48" fill="#d4e58e" font-family="Inter,Segoe UI,sans-serif" font-size="20" font-weight="700" letter-spacing="1.5">PATIENT RECORDS / CREATE AND READ</text>
+  <text x="24" y="94" fill="#a8c47b" font-family="Inter,Segoe UI,sans-serif" font-size="16" font-weight="700" letter-spacing="1.5">CREATE</text>
+
+  <g font-family="Inter,Segoe UI,sans-serif">
+    <rect x="24" y="112" width="168" height="112" rx="9" fill="#1d2c22" stroke="#526a53"/>
+    <text x="40" y="150" fill="#f3f4e8" font-size="20" font-weight="600">Patient form</text>
+    <text x="40" y="180" fill="#bac3b7" font-size="16">Name / species</text>
+    <text x="40" y="202" fill="#bac3b7" font-size="16">Owner name</text>
+
+    <rect x="210" y="112" width="168" height="112" rx="9" fill="#1d2c22" stroke="#526a53"/>
+    <text x="226" y="150" fill="#f3f4e8" font-size="20" font-weight="600">FastAPI</text>
+    <text x="226" y="184" fill="#bac3b7" font-size="16">Receives JSON</text>
+
+    <rect x="396" y="112" width="168" height="112" rx="9" fill="#1d2c22" stroke="#8ca66d"/>
+    <text x="412" y="150" fill="#d4e58e" font-size="20" font-weight="600">Pydantic</text>
+    <text x="412" y="180" fill="#bac3b7" font-size="16">Required fields</text>
+    <text x="412" y="202" fill="#bac3b7" font-size="16">Length limits</text>
+
+    <rect x="582" y="112" width="168" height="112" rx="9" fill="#1d2c22" stroke="#526a53"/>
+    <text x="598" y="150" fill="#f3f4e8" font-size="20" font-weight="600">SQLAlchemy</text>
+    <text x="598" y="184" fill="#bac3b7" font-size="16">Persists record</text>
+
+    <rect x="768" y="112" width="168" height="112" rx="9" fill="#26372b" stroke="#8ca66d"/>
+    <text x="784" y="150" fill="#f3f4e8" font-size="20" font-weight="600">MariaDB</text>
+    <text x="784" y="184" fill="#bac3b7" font-size="16">Named volume</text>
+  </g>
+  <path d="M192 168h18M378 168h18M564 168h18M750 168h18" fill="none" stroke="#a8c47b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <text x="24" y="286" fill="#a8c47b" font-family="Inter,Segoe UI,sans-serif" font-size="16" font-weight="700" letter-spacing="1.5">READ</text>
+  <g font-family="Inter,Segoe UI,sans-serif">
+    <rect x="24" y="304" width="168" height="112" rx="9" fill="#1d2c22" stroke="#526a53"/>
+    <text x="40" y="342" fill="#f3f4e8" font-size="20" font-weight="600">Patient list</text>
+    <text x="40" y="376" fill="#bac3b7" font-size="16">Browser displays</text>
+    <text x="40" y="398" fill="#bac3b7" font-size="16">records</text>
+
+    <rect x="210" y="304" width="168" height="112" rx="9" fill="#1d2c22" stroke="#526a53"/>
+    <text x="226" y="342" fill="#f3f4e8" font-size="20" font-weight="600">JSON response</text>
+    <text x="226" y="376" fill="#bac3b7" font-size="16">Returned to page</text>
+
+    <rect x="396" y="304" width="168" height="112" rx="9" fill="#1d2c22" stroke="#526a53"/>
+    <text x="412" y="342" fill="#f3f4e8" font-size="20" font-weight="600">FastAPI</text>
+    <text x="412" y="376" fill="#bac3b7" font-size="16">Up to 100</text>
+    <text x="412" y="398" fill="#bac3b7" font-size="16">Newest first</text>
+
+    <rect x="582" y="304" width="168" height="112" rx="9" fill="#1d2c22" stroke="#526a53"/>
+    <text x="598" y="342" fill="#f3f4e8" font-size="20" font-weight="600">SQLAlchemy</text>
+    <text x="598" y="376" fill="#bac3b7" font-size="16">Reads patient rows</text>
+
+    <rect x="768" y="304" width="168" height="112" rx="9" fill="#1d2c22" stroke="#526a53"/>
+    <text x="784" y="342" fill="#f3f4e8" font-size="20" font-weight="600">MariaDB</text>
+    <text x="784" y="376" fill="#bac3b7" font-size="16">Stored records</text>
+  </g>
+  <path d="M210 360h-18M396 360h-18M582 360h-18M768 360h-18" fill="none" stroke="#a8c47b" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>
