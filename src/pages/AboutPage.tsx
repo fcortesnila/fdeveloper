@@ -38,7 +38,7 @@ function AboutPage() {
 
         <section>
           <h2>From engineering to software</h2>
-          <p>I’ve spent two years as a frontend developer and two more as a full-stack developer. I hold a bachelor’s degree in Electronics Engineering from Universidad Tecnológica de la Mixteca in Mexico and an Electronics Engineering Technician diploma from Durham College in Ontario.</p>
+          <p>My enterprise software work progressed from a frontend developer role to my current full-stack developer role. I hold a bachelor’s degree in Electronics Engineering from Universidad Tecnológica de la Mixteca in Mexico and an Electronics Engineering Technician diploma from Durham College in Ontario.</p>
         </section>
 
         <section>

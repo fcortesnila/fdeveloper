@@ -18,6 +18,16 @@ describe('portfolio routes', () => {
     expect(heroArtwork).toBeInTheDocument()
     expect(heroArtwork.querySelector('img')).toHaveAttribute('src', expect.stringContaining('animated-pcb'))
     expect(screen.getByRole('navigation', { name: 'Main navigation' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Phone Book' })).toBeInTheDocument()
+    expect(screen.getByText('Full-stack developer · JavaScript & Node · AI-assisted personal projects')).toBeInTheDocument()
+    expect(screen.getByText('Backend & API development')).toBeInTheDocument()
+    expect(screen.getByText('Testing & CI')).toBeInTheDocument()
+    expect(screen.getByText('Bird-patient records with local care-information lookup')).toBeInTheDocument()
+    expect(screen.getByText(/Starter prototype; scheduling is not implemented, and it is not deployed or clinically validated/)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /connect frontend and backend/i })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /Open Phone Book/ })).toHaveAttribute('href', 'https://fcortesnila.github.io/phone-book/')
+    expect(screen.getByRole('link', { name: 'Play the game' })).toHaveAttribute('href', 'https://fcortesnila.github.io/ticTacToc/')
+    expect(screen.getByRole('link', { name: 'Review source & RAG API scope' })).toHaveAttribute('href', 'https://github.com/fcortesnila/rag-api')
   })
 
   it('opens the featured project directly from the home-page headline area', () => {
@@ -103,7 +113,7 @@ describe('portfolio routes', () => {
 
     expect(screen.getByRole('heading', { name: 'From engineering to software' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Building and checking real examples' })).toBeInTheDocument()
-    expect(screen.getByText(/two years as a frontend developer and two more as a full-stack developer/)).toBeInTheDocument()
+    expect(screen.getByText(/enterprise software work progressed from a frontend developer role to my current full-stack developer role/)).toBeInTheDocument()
     const profilePicture = screen.getByRole('img', { name: 'Profile portrait of Fernando Cortes Nila' })
     expect(profilePicture).toHaveAttribute('src', expect.stringContaining('fercho'))
     expect(profilePicture.parentElement).toHaveClass('about-lead-row')
