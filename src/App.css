@@ -50,7 +50,7 @@
 .featured-matrix-visual{padding:28px;background-image:radial-gradient(ellipse at 74% 70%,#42ff5b18 0,transparent 42%),linear-gradient(135deg,#07150a,#020904)}
 
 /* Custom FCN monogram and wordmark */
-.brand-logo{display:block;width:74px;height:49px;transition:opacity .18s ease}
+.brand-logo{display:block;width:74px;height:49px;shape-rendering:geometricPrecision;image-rendering:-webkit-optimize-contrast;transition:opacity .18s ease}
 .wordmark:hover .brand-logo{opacity:.82}
 @media(max-width:620px){.brand-logo{width:66px;height:44px}}
 

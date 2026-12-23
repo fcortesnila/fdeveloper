@@ -1,60 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" fill="none">
   <rect width="960" height="360" fill="#101611" />
   <g transform="translate(70 100) scale(2)">
-    <rect x="9" y="10" width="104" height="60" rx="4" fill="#19241b" stroke="#8fc49a" stroke-width="3" />
-    <rect x="16" y="17" width="90" height="46" rx="2" fill="#8fc49a" />
-    <text x="61" y="47" fill="#101611" font-family="Consolas, 'Courier New', monospace" font-size="24" font-weight="700" letter-spacing="2" text-anchor="middle">FCN</text>
-    <g stroke="#8fc49a" stroke-width="2.5" stroke-linecap="round">
-      <path d="M27 70v5M41 70v5M55 70v5M67 70v5M81 70v5M95 70v5" />
+    <rect x="9" y="15" width="104" height="50" rx="5" fill="#19241b" stroke="#8fc49a" stroke-width="3" />
+    <rect x="16" y="22" width="90" height="36" rx="2" fill="#101611" stroke="#526052" stroke-width="1" />
+    <g fill="#b1dbad">
+      <path d="M27 28h16v5H33v5h9v5h-9v9h-6V28Z" />
+      <path d="M76 52V28h6l10 16V28h5v24h-6L81 36v16h-5Z" />
     </g>
-    <g fill="#8fc49a">
-      <circle cx="27" cy="77" r="1.5" />
-      <circle cx="41" cy="77" r="1.5" />
-      <circle cx="55" cy="77" r="1.5" />
-      <circle cx="67" cy="77" r="1.5" />
-      <circle cx="81" cy="77" r="1.5" />
-      <circle cx="95" cy="77" r="1.5" />
-    </g>
-    <g stroke="#8fc49a" stroke-width="2.5" stroke-linecap="round">
-      <path d="M27 5v5M41 5v5M55 5v5M67 5v5M81 5v5M95 5v5" />
-    </g>
-    <g fill="#8fc49a">
-      <circle cx="27" cy="3" r="1.5" />
-      <circle cx="41" cy="3" r="1.5" />
-      <circle cx="55" cy="3" r="1.5" />
-      <circle cx="67" cy="3" r="1.5" />
-      <circle cx="81" cy="3" r="1.5" />
-      <circle cx="95" cy="3" r="1.5" />
+    <path d="M64 28c-9 0-15 5-15 12s6 12 15 12h5v-5h-5c-6 0-9-3-9-7s3-7 9-7h5v-5h-5Z" fill="#b1dbad" />
+    <g stroke="#8fc49a" stroke-width="3" stroke-linecap="square">
+      <path d="M27 15V9M44 15V9M61 15V9M78 15V9M95 15V9" />
+      <path d="M27 65v6M44 65v6M61 65v6M78 65v6M95 65v6" />
     </g>
   </g>
   <g transform="translate(365 144) scale(1.1)">
     <g transform="translate(2 4) scale(.8)">
-      <rect x="9" y="10" width="104" height="60" rx="4" fill="#19241b" stroke="#8fc49a" stroke-width="3" />
-      <rect x="16" y="17" width="90" height="46" rx="2" fill="#8fc49a" />
-      <text x="61" y="47" fill="#101611" font-family="Consolas, 'Courier New', monospace" font-size="24" font-weight="700" letter-spacing="2" text-anchor="middle">FCN</text>
-      <g stroke="#8fc49a" stroke-width="2.5" stroke-linecap="round">
-        <path d="M27 70v5M41 70v5M55 70v5M67 70v5M81 70v5M95 70v5" />
+      <rect x="9" y="15" width="104" height="50" rx="5" fill="#19241b" stroke="#8fc49a" stroke-width="3" />
+      <rect x="16" y="22" width="90" height="36" rx="2" fill="#101611" stroke="#526052" stroke-width="1" />
+      <g fill="#b1dbad">
+        <path d="M27 28h16v5H33v5h9v5h-9v9h-6V28Z" />
+        <path d="M76 52V28h6l10 16V28h5v24h-6L81 36v16h-5Z" />
       </g>
-      <g fill="#8fc49a">
-        <circle cx="27" cy="77" r="1.5" />
-        <circle cx="41" cy="77" r="1.5" />
-        <circle cx="55" cy="77" r="1.5" />
-        <circle cx="67" cy="77" r="1.5" />
-        <circle cx="81" cy="77" r="1.5" />
-        <circle cx="95" cy="77" r="1.5" />
-      </g>
-      <g stroke="#8fc49a" stroke-width="2.5" stroke-linecap="round">
-        <path d="M27 5v5M41 5v5M55 5v5M67 5v5M81 5v5M95 5v5" />
-      </g>
-      <g fill="#8fc49a">
-        <circle cx="27" cy="3" r="1.5" />
-        <circle cx="41" cy="3" r="1.5" />
-        <circle cx="55" cy="3" r="1.5" />
-        <circle cx="67" cy="3" r="1.5" />
-        <circle cx="81" cy="3" r="1.5" />
-        <circle cx="95" cy="3" r="1.5" />
+      <path d="M64 28c-9 0-15 5-15 12s6 12 15 12h5v-5h-5c-6 0-9-3-9-7s3-7 9-7h5v-5h-5Z" fill="#b1dbad" />
+      <g stroke="#8fc49a" stroke-width="3" stroke-linecap="square">
+        <path d="M27 15V9M44 15V9M61 15V9M78 15V9M95 15V9" />
+        <path d="M27 65v6M44 65v6M61 65v6M78 65v6M95 65v6" />
       </g>
     </g>
-    <text x="116" y="52" fill="#edf1e7" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="700" letter-spacing="2">FCN</text>
+    <g fill="#edf1e7">
+      <path d="M116 20h29v8h-18v9h16v8h-16v17h-11V20Z" />
+      <path d="M163 19c-15 0-24 9-24 22 0 13 9 22 24 22 7 0 12-2 17-6l-7-7c-3 3-6 4-10 4-8 0-13-5-13-13s5-13 13-13c4 0 7 1 10 4l7-7c-5-4-10-6-17-6Z" />
+      <path d="M188 62V20h11l17 27V20h11v42h-11l-17-27v27h-11Z" />
+    </g>
   </g>
 </svg>
