@@ -110,6 +110,7 @@ describe('portfolio routes', () => {
     expect(screen.getByRole('heading', { name: /different systems/i })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: /RBC Wealth Management/i })).toBeInTheDocument()
     expect(screen.getByText(/Nearly five years in enterprise software roles/)).toBeInTheDocument()
+    expect(screen.getByText(/Earlier freelance work in Mexico and Canada, along with roles in operations and electronics infrastructure/)).toBeInTheDocument()
 
     const careerTimeline = within(screen.getByRole('region', { name: /Career timeline/ }))
     const milestones = careerTimeline.getByRole('list', { name: 'Career milestones' })
@@ -118,6 +119,10 @@ describe('portfolio routes', () => {
     expect(milestones).toHaveTextContent('Electronics infrastructure')
     expect(milestones).toHaveTextContent('Frontend development')
     expect(milestones).toHaveTextContent('Full-stack development')
+    expect(screen.getAllByRole('article')).toHaveLength(5)
+    expect(screen.getByRole('heading', { name: 'Freelance work' })).toBeInTheDocument()
+    expect(screen.getByText('Mexico and Canada')).toBeInTheDocument()
+    expect(screen.getByText('January 2013 — July 2017')).toBeInTheDocument()
   })
 
   it('explains the engineering-to-software connection with a concrete project example', () => {

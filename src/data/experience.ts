@@ -7,7 +7,7 @@ export type ExperienceRole = {
 export type ExperienceItem = {
   number: string
   company: string
-  location: string
+  location?: string
   roles: ExperienceRole[]
 }
 
@@ -38,6 +38,12 @@ export const experience: ExperienceItem[] = [
     company: 'Nordstrom',
     location: 'Ottawa, Ontario',
     roles: [{ title: 'Food Specialist · Permanent, full-time', period: 'September 2016 — June 2017' }],
+  },
+  {
+    number: '05',
+    company: 'Freelance work',
+    location: 'Mexico and Canada',
+    roles: [{ title: 'Freelancer', period: 'January 2013 — July 2017' }],
   },
 ]
 

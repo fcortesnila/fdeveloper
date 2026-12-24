@@ -209,6 +209,31 @@
 .featured-project-entry-status{grid-column:1;color:#a7b5a1;font-size:10px;line-height:1.45}
 .featured-project-entry>svg{grid-row:1/5}
 
+.experience-page{background:var(--paper);color:var(--ink)}
+.experience-page .section-kicker{color:var(--green)}
+.experience-page .section-kicker span{color:var(--muted)}
+.experience-page .page-intro h1 em{color:var(--green)}
+.experience-page .page-lede{color:#c6d0c3;font-size:15px}
+.experience-list{border-color:#526052}
+.experience-row{border-color:#526052}
+.experience-number{font-size:11px}
+.experience-company p,.experience-detail span{color:#b8c3b5;font-size:12px}
+.experience-detail p{font-size:13px}
+.education-card .section-kicker,.recognition-card .section-kicker{font-size:10px}
+.education-card .education-item>p,.recognition-card>p:not(.section-kicker){color:#c6d0c3;font-size:13px}
+.profile-source .text-link{color:var(--green)}
+.career-timeline{background:var(--sage)}
+.career-timeline .section-kicker span{color:var(--muted)}
+.career-timeline-meta{color:#b8c3b5;font-size:11px}
+
+@media(max-width:620px){
+  .experience-page .page-lede{font-size:13px}
+  .experience-detail p{font-size:12px}
+  .experience-detail span{font-size:11px}
+  .education-card .education-item>p,.recognition-card>p:not(.section-kicker){font-size:12px}
+  .career-timeline-meta{font-size:10px}
+}
+
 .project-group+.project-group{margin-top:66px}
 .project-group-heading{margin-bottom:20px}
 .project-group-heading h2{margin:0;font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:520;letter-spacing:-.055em}
