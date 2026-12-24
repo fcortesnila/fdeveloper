@@ -1,4 +1,5 @@
 import profilePicture from '../assets/fercho.jfif'
+import AboutProcessDiagram from '../components/AboutProcessDiagram'
 import PageIntro from '../components/PageIntro'
 
 function AboutPage() {
@@ -7,26 +8,7 @@ function AboutPage() {
       <div className="about-aside">
         <PageIntro number="03" title={<>Hardware taught me to think in <em>systems.</em></>} subtitle="The through-line" />
         <figure className="about-method">
-          <pre aria-label="ASCII illustration connecting electronics engineering to full-stack software and verification" className="about-graphic" role="img">{`       .- ELECTRONICS -.
-      (  o  )---.
-       '---'     \\  CIRCUIT
-                  \\   |
-                   v  v
-       .--------.  .--------.
-       | FRONT  |->|  API   |
-       '---+----'  '---+----'
-           |           |
-           '-----. .---'
-                 v v
-              .------.
-              | DATA |
-              '---+--'
-                  |
-       .----------v-----------.
-       | TEST / TRACE / VERIFY|
-       '----------------------'
-
-          [ SYSTEMS THINKING ]`}</pre>
+          <AboutProcessDiagram />
           <figcaption>Understand the system, clarify requirements, then verify the result.</figcaption>
         </figure>
       </div>

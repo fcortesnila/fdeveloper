@@ -244,3 +244,35 @@
 .home-project-card .project-ui-frame{height:180px;min-height:180px}
 .home-project-card .project-ui-screenshot{height:100%;object-fit:cover}
 @media(max-width:620px){.project-group+.project-group{margin-top:45px}.project-group-heading h2{font-size:1.8rem}.mini-project .project-ui-frame{min-height:205px}.project-detail-visual .project-ui-frame{min-height:0}}
+
+.about-pcb-svg{display:block;width:100%;height:auto;border:1px solid #526052;border-radius:12px}
+.about-pcb-board{fill:#19241b;stroke:#526052;stroke-width:1.5}
+.about-pcb-grid{pointer-events:none;opacity:.65}
+.about-pcb-trace{fill:none;stroke:#68866b;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:about-pcb-draw 1.5s ease-out forwards}
+.about-pcb-accent-trace{stroke:var(--orange);stroke-width:2}
+.about-pcb-edge-trace{stroke-width:1.2}
+.about-pcb-mounts circle:not(.about-pcb-hole),.about-pcb-vias circle:not(.about-pcb-hole),.about-pcb-test-pads circle:not(.about-pcb-hole){fill:#101611;stroke:#8fc49a;stroke-width:1.8}
+.about-pcb-hole{fill:#8fc49a;stroke:none}
+.about-pcb-header{fill:var(--deep);font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.8px;opacity:0;animation:about-pcb-reveal .35s ease-out .1s forwards}
+.about-pcb-leds circle:not(.about-pcb-led-core){fill:#19241b;stroke:#526a53;stroke-width:1.5}
+.about-pcb-led-core{fill:var(--green);animation:about-pcb-led-pulse 3s ease-in-out infinite}
+.about-pcb-led-accent{fill:var(--orange)}
+.about-pcb-chip-body{fill:#151e17;stroke:#8fc49a;stroke-width:1.5}
+.about-pcb-pin{fill:none;stroke:#8fc49a;stroke-width:2;stroke-linecap:round}
+.about-pcb-chip-notch{fill:#19241b;stroke:#8fc49a;stroke-width:1.2}
+.about-pcb-reference{fill:var(--deep);font-family:var(--mono);font-size:8px;font-weight:600}
+.about-pcb-chip-label{fill:var(--ink);font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.7px}
+.about-pcb-stage-one,.about-pcb-stage-two,.about-pcb-stage-three{opacity:0;animation:about-pcb-reveal .4s ease-out forwards}
+.about-pcb-stage-one{animation-delay:.35s}
+.about-pcb-stage-two{animation-delay:.55s}
+.about-pcb-stage-three{animation-delay:.85s}
+.about-pcb-passive-body{fill:#30412d;stroke:#8fc49a;stroke-width:1}
+.about-pcb-capacitor-body{fill:#78624c;stroke:#f09a70;stroke-width:1}
+.about-pcb-terminal{fill:#8fc49a}
+.about-pcb-passive-mark{fill:none;stroke:#b1dbad;stroke-width:1}
+.about-pcb-test-label{fill:var(--deep);font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.8px}
+.about-pcb-footer{fill:var(--deep);font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:1.7px;opacity:0;animation:about-pcb-reveal .4s ease-out 1.2s forwards}
+@keyframes about-pcb-draw{to{stroke-dashoffset:0}}
+@keyframes about-pcb-reveal{to{opacity:1}}
+@keyframes about-pcb-led-pulse{0%,100%{opacity:.65}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.about-pcb-trace{animation:none;stroke-dashoffset:0}.about-pcb-header,.about-pcb-stage-one,.about-pcb-stage-two,.about-pcb-stage-three,.about-pcb-footer{animation:none;opacity:1}.about-pcb-led-core{animation:none;opacity:1}}
