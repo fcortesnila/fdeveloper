@@ -5,7 +5,7 @@ test('visitors can open a project article from the project list and return', asy
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Projects' }).click()
 
   await expect(page).toHaveURL(/#\/projects$/)
-  await page.getByRole('link', { name: 'Read project details' }).first().click()
+  await page.getByRole('link', { name: 'Details' }).first().click()
 
   await expect(page).toHaveURL(/#\/projects\/avian-vet$/)
   await expect(page.getByRole('heading', { name: 'Avian Vet', level: 1 })).toBeVisible()
@@ -32,5 +32,5 @@ test('the RAG API project page describes retrieval and source passages', async (
   await expect(page.getByRole('heading', { name: 'FastAPI RAG API', level: 1 })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Answers with inspectable sources' })).toBeVisible()
   await expect(page.getByRole('complementary', { name: 'Project details' })).toContainText('ChromaDB')
-  await expect(page.getByRole('article').getByRole('link', { name: 'Review source & RAG API scope' })).toHaveAttribute('href', 'https://github.com/fcortesnila/rag-api')
+  await expect(page.getByRole('article').getByRole('link', { name: 'Code' })).toHaveAttribute('href', 'https://github.com/fcortesnila/rag-api')
 })
