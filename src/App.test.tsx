@@ -25,9 +25,15 @@ describe('portfolio routes', () => {
     expect(screen.getByText('Bird-patient records with local care-information lookup')).toBeInTheDocument()
     expect(screen.getByText(/Starter prototype; scheduling is not implemented, and it is not deployed or clinically validated/)).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: /connect frontend and backend/i })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: /Open Phone Book/ })).toHaveAttribute('href', 'https://fcortesnila.github.io/phone-book/')
-    expect(screen.getByRole('link', { name: 'Play the game' })).toHaveAttribute('href', 'https://fcortesnila.github.io/ticTacToc/')
-    expect(screen.getByRole('link', { name: 'Review source & RAG API scope' })).toHaveAttribute('href', 'https://github.com/fcortesnila/rag-api')
+    expect(screen.getAllByRole('link', { name: 'Demo' }).map((link) => link.getAttribute('href'))).toEqual([
+      'https://fcortesnila.github.io/phone-book/',
+      'https://fcortesnila.github.io/ticTacToc/',
+    ])
+    expect(screen.getAllByRole('link', { name: 'Code' }).map((link) => link.getAttribute('href'))).toEqual([
+      'https://github.com/fcortesnila/phone-book',
+      'https://github.com/fcortesnila/ticTacToc',
+      'https://github.com/fcortesnila/rag-api',
+    ])
   })
 
   it('opens the featured project directly from the home-page headline area', () => {
@@ -49,7 +55,7 @@ describe('portfolio routes', () => {
     expect(gtag).toHaveBeenCalledWith('event', 'project_detail_open', { project_slug: 'avian-vet' })
 
     fireEvent.click(screen.getByRole('link', { name: /all projects/i }))
-    fireEvent.click(screen.getByRole('link', { name: 'Open Phone Book' }))
+    fireEvent.click(screen.getAllByRole('link', { name: 'Demo' })[0])
     expect(gtag).toHaveBeenCalledWith('event', 'project_outbound_click', {
       project_slug: 'phone-book',
       destination_type: 'demo',
@@ -145,10 +151,20 @@ describe('portfolio routes', () => {
     expect(screen.getByRole('heading', { name: 'Tic Tac Toe in Vue' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'FastAPI RAG API' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Scoop' })).toBeInTheDocument()
+    const caseStudies = screen.getByRole('region', { name: 'Case studies' })
+    expect(within(caseStudies).getByRole('heading', { name: 'Avian Vet' })).toBeInTheDocument()
+    expect(within(caseStudies).getByRole('heading', { name: 'Scoop' })).toBeInTheDocument()
+    expect(within(caseStudies).getByRole('heading', { name: 'FastAPI RAG API' })).toBeInTheDocument()
+    expect(within(caseStudies).queryByRole('heading', { name: 'Phone Book' })).not.toBeInTheDocument()
+    const interactiveDemos = screen.getByRole('region', { name: 'Interactive demos' })
+    expect(within(interactiveDemos).getByRole('heading', { name: 'Phone Book' })).toBeInTheDocument()
+    expect(within(interactiveDemos).getByRole('heading', { name: 'Tic Tac Toe in Vue' })).toBeInTheDocument()
+    expect(screen.getByRole('region', { name: 'More projects' })).toContainElement(screen.getByRole('heading', { name: 'Basic Phone Directory API' }))
 
     const projectCards = screen.getAllByRole('article')
     expect(projectCards).toHaveLength(6)
-    expect(screen.getAllByRole('img')).toHaveLength(6)
+    expect(screen.getByRole('img', { name: /Phone Book demo showing six synthetic contacts/ })).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: /Tic Tac Toe demo at its initial state/ })).toBeInTheDocument()
     expect(screen.getByRole('img', { name: 'ASCII illustration of Avian Vet\'s app, care assistant, API, and database' })).toBeInTheDocument()
     for (const card of projectCards) {
       const quickRead = within(card)
@@ -164,7 +180,7 @@ describe('portfolio routes', () => {
 
     const navigation = within(screen.getByRole('navigation', { name: 'Main navigation' }))
     fireEvent.click(navigation.getByRole('link', { name: 'Projects' }))
-    fireEvent.click(screen.getAllByRole('link', { name: /read project details/i })[0])
+    fireEvent.click(screen.getAllByRole('link', { name: 'Details' })[0])
 
     expect(window.location.hash).toBe('#/projects/avian-vet')
     expect(screen.getByRole('heading', { name: 'Avian Vet' })).toBeInTheDocument()
@@ -218,8 +234,9 @@ describe('portfolio routes', () => {
     expect(screen.getByText(/announces turn and result updates, and offers a replay button/)).toBeInTheDocument()
     expect(within(screen.getByLabelText('Technologies used')).getByText('Tailwind CSS')).toBeInTheDocument()
     const projectArticle = within(screen.getByRole('article'))
-    expect(projectArticle.getByRole('link', { name: 'Play the game' })).toHaveAttribute('href', 'https://fcortesnila.github.io/ticTacToc/')
-    expect(projectArticle.getByRole('link', { name: 'View source on GitHub' })).toHaveAttribute('href', 'https://github.com/fcortesnila/ticTacToc')
+    expect(projectArticle.getByRole('link', { name: 'Demo' })).toHaveAttribute('href', 'https://fcortesnila.github.io/ticTacToc/')
+    expect(projectArticle.getByRole('link', { name: 'Code' })).toHaveAttribute('href', 'https://github.com/fcortesnila/ticTacToc')
+    expect(screen.getByRole('img', { name: /Tic Tac Toe demo at its initial state/ })).toBeInTheDocument()
     expect(screen.queryByText(/Java terminal version/)).not.toBeInTheDocument()
   })
 

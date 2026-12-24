@@ -8,6 +8,7 @@ export type ProjectLink = {
   label: string
   href: string
   secondary?: boolean
+  showOnCard?: boolean
 }
 
 export type ProjectSection = {
@@ -21,9 +22,12 @@ export type ProjectSection = {
   }
 }
 
+export type ProjectGroup = 'case-study' | 'interactive-demo' | 'more-projects'
+
 type ProjectContent = {
   number: string
   slug: string
+  group: ProjectGroup
   category: string
   title: string
   description: string
@@ -31,6 +35,7 @@ type ProjectContent = {
   purpose: string
   implemented: string
   keyTechnologies: string[]
+  designNote?: string
   details: ProjectSection[]
   technologies: string[]
   links: ProjectLink[]
@@ -43,6 +48,7 @@ export type Project = ProjectContent & {
 export const featuredProject: ProjectContent & { visual: 'architecture' } = {
   number: '01',
   slug: 'avian-vet',
+  group: 'case-study',
   category: 'FULL-STACK STARTER',
   title: 'Avian Vet',
   description: 'A clinic workspace for adding and browsing bird-patient records, with care questions handled through separate local reference retrieval.',
@@ -50,6 +56,7 @@ export const featuredProject: ProjectContent & { visual: 'architecture' } = {
   purpose: 'Explore a clinic workspace for bird-patient records and general care information.',
   implemented: 'Add and list patient records, plus ask general care questions of a local assistant. Appointment scheduling is not implemented.',
   keyTechnologies: ['React', 'FastAPI', 'MariaDB', 'Docker Compose'],
+  designNote: 'Patient records and care-information retrieval use separate API paths.',
   details: [
     {
       heading: 'What works',
@@ -97,22 +104,23 @@ export const featuredProject: ProjectContent & { visual: 'architecture' } = {
   ],
   technologies: ['React', 'TypeScript', 'FastAPI', 'MariaDB', 'Docker Compose', 'Terraform (deployment stub)'],
   links: [
-    { label: 'Review source, architecture & scope', href: 'https://github.com/fcortesnila/avian-vet' },
-    { label: 'README & local setup', href: 'https://github.com/fcortesnila/avian-vet#readme' },
-    { label: 'GitHub Actions CI workflow', href: 'https://github.com/fcortesnila/avian-vet/blob/main/.github/workflows/ci.yml' },
+    { label: 'Code', href: 'https://github.com/fcortesnila/avian-vet' },
+    { label: 'README & local setup', href: 'https://github.com/fcortesnila/avian-vet#readme', secondary: true, showOnCard: false },
+    { label: 'CI workflow', href: 'https://github.com/fcortesnila/avian-vet/blob/main/.github/workflows/ci.yml', secondary: true, showOnCard: false },
   ],
   visual: 'architecture',
 }
 
 export const projects: Project[] = [
   {
-    number: '02',
+    number: '04',
     slug: 'phone-book',
+    group: 'interactive-demo',
     category: 'CONTACT MANAGEMENT DEMO',
     title: 'Phone Book',
-    description: 'Search, add, edit, and delete contacts. The React frontend persists to localStorage; a separate FastAPI service uses SQLite. They are not connected, so their data does not sync. This is a local demo for synthetic data.',
-    purpose: 'A local contact-management demo for browsing and maintaining synthetic contacts.',
-    implemented: 'The React app searches, adds, edits, and deletes contacts in localStorage. A separate FastAPI/SQLite example is included but does not sync with the frontend.',
+    description: 'Search, add, edit, and delete synthetic contacts. The React frontend persists to localStorage; a separate FastAPI service uses SQLite. They are not connected, so their data does not sync.',
+    purpose: 'A browser-based contact-management demo for synthetic data only.',
+    implemented: 'The React app searches, adds, edits, and deletes contacts in localStorage. A separate FastAPI/SQLite service is included but is not connected to the frontend.',
     keyTechnologies: ['React', 'Vite', 'FastAPI', 'SQLite'],
     details: [
       {
@@ -130,14 +138,15 @@ export const projects: Project[] = [
     ],
     technologies: ['React', 'Vite', 'Tailwind CSS', 'FastAPI', 'SQLite'],
     links: [
-      { label: 'Open Phone Book', href: 'https://fcortesnila.github.io/phone-book/' },
-      { label: 'Review source & frontend/API scope', href: 'https://github.com/fcortesnila/phone-book', secondary: true },
+      { label: 'Demo', href: 'https://fcortesnila.github.io/phone-book/' },
+      { label: 'Code', href: 'https://github.com/fcortesnila/phone-book', secondary: true },
     ],
     visual: 'contacts',
   },
   {
-    number: '03',
+    number: '06',
     slug: 'basic-phone-directory-api',
+    group: 'more-projects',
     category: 'BACKEND API & AGENT PROTOTYPE',
     title: 'Basic Phone Directory API',
     description: 'A FastAPI phone directory with list, get, create, PATCH, and delete endpoints, plus an optional OpenAI-backed agent that answers questions and prepares create/update proposals for explicit confirmation. Agent routes require a bearer token, and sharing directory data with OpenAI is opt-in. Core directory routes are unauthenticated and storage is in memory, so this is a local demo for synthetic data—not safe for public exposure or real personal data.',
@@ -160,14 +169,15 @@ export const projects: Project[] = [
     ],
     technologies: ['Python', 'FastAPI', 'OpenAI API', 'pytest', 'Docker', 'GitHub Actions'],
     links: [
-      { label: 'View source on GitHub', href: 'https://github.com/fcortesnila/basic-api' },
-      { label: 'View passing test run', href: 'https://github.com/fcortesnila/basic-api/actions/runs/40998575101', secondary: true },
+      { label: 'Code', href: 'https://github.com/fcortesnila/basic-api' },
+      { label: 'Passing test run', href: 'https://github.com/fcortesnila/basic-api/actions/runs/40998575101', secondary: true },
     ],
     visual: 'api',
   },
   {
-    number: '04',
+    number: '05',
     slug: 'tic-tac-toe-vue',
+    group: 'interactive-demo',
     category: 'VUE BROWSER GAME',
     title: 'Tic Tac Toe in Vue',
     description: 'A responsive Tic Tac Toe browser game built with Vue 3, Vite, and Tailwind CSS. Players take turns on an accessible game board, with win and draw detection and a replay option.',
@@ -186,20 +196,22 @@ export const projects: Project[] = [
     ],
     technologies: ['Vue 3', 'Vite', 'Tailwind CSS', 'pnpm', 'GitHub Actions'],
     links: [
-      { label: 'Play the game', href: 'https://fcortesnila.github.io/ticTacToc/' },
-      { label: 'View source on GitHub', href: 'https://github.com/fcortesnila/ticTacToc', secondary: true },
+      { label: 'Demo', href: 'https://fcortesnila.github.io/ticTacToc/' },
+      { label: 'Code', href: 'https://github.com/fcortesnila/ticTacToc', secondary: true },
     ],
     visual: 'game',
   },
   {
-    number: '05',
+    number: '03',
     slug: 'fastapi-rag-api',
+    group: 'case-study',
     category: 'RETRIEVAL-AUGMENTED GENERATION API',
     title: 'FastAPI RAG API',
     description: 'A small FastAPI service that indexes text in a local ChromaDB collection and answers questions with relevant passages. Run it locally or with Docker Compose; responses include retrieved source chunks and metadata so answers can be inspected and grounded in source material.',
     purpose: 'A retrieval-augmented API for answering questions using an indexed text collection.',
     implemented: 'Document ingestion, ChromaDB retrieval, and generated answers with source chunks and metadata; runs locally or through Docker Compose.',
     keyTechnologies: ['Python', 'FastAPI', 'ChromaDB', 'OpenAI API'],
+    designNote: 'Uses a direct FastAPI, OpenAI, and ChromaDB pipeline rather than a RAG framework.',
     details: [
       {
         heading: 'Ingest, retrieve, and answer',
@@ -223,18 +235,20 @@ export const projects: Project[] = [
       },
     ],
     technologies: ['Python', 'FastAPI', 'OpenAI API', 'ChromaDB', 'Docker Compose', 'pytest'],
-    links: [{ label: 'Review source & RAG API scope', href: 'https://github.com/fcortesnila/rag-api' }],
+    links: [{ label: 'Code', href: 'https://github.com/fcortesnila/rag-api' }],
     visual: 'rag',
   },
   {
-    number: '06',
+    number: '02',
     slug: 'scoop',
+    group: 'case-study',
     category: 'ICE CREAM TRUCK ORDERING & OPERATIONS',
     title: 'Scoop',
     description: 'A full-stack starter for ice-cream truck sales, combining a customer ordering experience with operator tools for orders, inventory, and truck stops. It uses Google sign-in and MariaDB-backed services, with optional AI-powered recommendations.',
     purpose: 'A mobile-first ordering and operations app for an ice-cream truck.',
     implemented: 'Flavor browsing, cart and order status, plus operator order and stop workflows, daily summaries, and inventory insights. Optional AI recommendations complement non-AI alerts; this is a starter, not a deployed service.',
     keyTechnologies: ['React', 'Spring Boot', 'MariaDB', 'Docker Compose', 'Google OAuth', 'AI'],
+    designNote: 'Core inventory alerts remain available when optional AI recommendations are off.',
     details: [
       {
         heading: 'Customer ordering flow',
@@ -258,7 +272,7 @@ export const projects: Project[] = [
       },
     ],
     technologies: ['React', 'Vite', 'Java 21', 'Spring Boot 3', 'MariaDB', 'Flyway', 'Docker Compose', 'Google OAuth', 'AI'],
-    links: [{ label: 'Review source & project scope', href: 'https://github.com/fcortesnila/scoop' }],
+    links: [{ label: 'Code', href: 'https://github.com/fcortesnila/scoop' }],
     visual: 'scoop',
   },
 ]

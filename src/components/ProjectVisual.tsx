@@ -1,19 +1,19 @@
 import type { ProjectVisualType } from '../data/projects'
+import phoneBookScreenshot from '../assets/phone-book-demo.png'
+import ticTacToeScreenshot from '../assets/tic-tac-toe-demo.png'
 
-const visualContent: Record<ProjectVisualType, { label: string; art: string }> = {
+const screenshotContent = {
   contacts: {
-    label: 'ASCII illustration of a contact book app',
-    art: `  0101 0010 0101 0010 0101
-      .-------------.
-     /  CONTACTS   /|
-    /-------------/ |
-    |  +---------+ | |
-    |  |  o  FC  | | |
-    |  |  o  JD  | | /
-    |  +---------+ |/
-    '-------------'
-     SEARCH / EDIT`,
+    src: phoneBookScreenshot,
+    alt: 'Phone Book demo showing six synthetic contacts, search, and contact-management controls.',
   },
+  game: {
+    src: ticTacToeScreenshot,
+    alt: 'Tic Tac Toe demo at its initial state, with an empty nine-cell board and X to play.',
+  },
+}
+
+const visualContent: Record<Exclude<ProjectVisualType, 'contacts' | 'game'>, { label: string; art: string }> = {
   api: {
     label: 'ASCII illustration of a phone directory API',
     art: `  0101 0100 0101 0100 0101
@@ -28,19 +28,6 @@ const visualContent: Record<ProjectVisualType, { label: string; art: string }> =
        .-------------' |
        '---------------'
        JSON / TEST / API`,
-  },
-  game: {
-    label: 'ASCII illustration of a Tic Tac Toe game',
-    art: `  0101 0011 0101 0011 0101
-       TIC TAC TOE
-      .---+---+---.
-      | X | O | X |
-      +---+---+---+
-      | O | X |   |
-      +---+---+---+
-      |   | O | X |
-      '---+---+---'
-       VUE / PLAY`,
   },
   rag: {
     label: 'ASCII illustration of document retrieval and grounded answers',
@@ -77,6 +64,16 @@ const visualContent: Record<ProjectVisualType, { label: string; art: string }> =
 }
 
 function ProjectVisual({ type }: { type: Exclude<ProjectVisualType, 'architecture'> }) {
+  if (type === 'contacts' || type === 'game') {
+    const screenshot = screenshotContent[type]
+
+    return (
+      <div className="mini-project-visual project-ui-frame">
+        <img alt={screenshot.alt} className="project-ui-screenshot" src={screenshot.src} />
+      </div>
+    )
+  }
+
   const visual = visualContent[type]
 
   return (

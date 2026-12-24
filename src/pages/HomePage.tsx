@@ -54,12 +54,12 @@ function HomePage() {
                 {project.keyTechnologies.map((technology) => <span key={technology}>{technology}</span>)}
               </div>
               <div className="home-project-links">
-                {project.links.map((link) => (
+                {project.links.filter((link) => link.showOnCard !== false).map((link) => (
                   <a href={link.href} key={link.href} onClick={() => trackEvent('project_outbound_click', { project_slug: project.slug, destination_type: getProjectDestinationType(link.href) })} rel="noreferrer" target="_blank">
                     {link.label} <Arrow />
                   </a>
                 ))}
-                <Link to={`/projects/${project.slug}`}>Project details <Arrow /></Link>
+                <Link to={`/projects/${project.slug}`}>Details <Arrow /></Link>
               </div>
             </div>
           </article>
