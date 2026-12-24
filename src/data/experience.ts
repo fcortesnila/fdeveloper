@@ -43,7 +43,7 @@ export const experience: ExperienceItem[] = [
     number: '05',
     company: 'Freelance work',
     location: 'Mexico and Canada',
-    roles: [{ title: 'Freelancer', period: 'January 2013 — July 2017' }],
+    roles: [{ title: 'Freelancer', period: 'January 2013 — July 2017', timelineLabel: 'Freelancing' }],
   },
 ]
 
