@@ -1,6 +1,7 @@
 export type ExperienceRole = {
   title: string
   period: string
+  timelineLabel?: string
 }
 
 export type ExperienceItem = {
@@ -13,24 +14,24 @@ export type ExperienceItem = {
 export const experience: ExperienceItem[] = [
   {
     number: '01',
-    company: 'RBC Wealth management',
+    company: 'RBC Wealth Management',
     location: 'Toronto',
     roles: [
-      { title: 'Full Stack Developer · Permanent, full-time', period: 'January 2025 — Present' },
-      { title: 'Frontend Developer · Permanent, full-time', period: 'July 2022 — January 2025' },
+      { title: 'Full Stack Developer · Permanent, full-time', period: 'January 2025 — Present', timelineLabel: 'Full-stack development' },
+      { title: 'Frontend Developer · Permanent, full-time', period: 'July 2022 — January 2025', timelineLabel: 'Frontend development' },
     ],
   },
   {
     number: '02',
     company: 'WaveStar Networks Inc.',
     location: 'Greater Toronto Area',
-    roles: [{ title: 'Headend Technician · Permanent, full-time', period: 'March 2022 — July 2022' }],
+    roles: [{ title: 'Headend Technician · Permanent, full-time', period: 'March 2022 — July 2022', timelineLabel: 'Electronics infrastructure' }],
   },
   {
     number: '03',
     company: 'Shopify',
     location: 'Greater Ottawa Metropolitan Area',
-    roles: [{ title: 'Internal Operations', period: 'July 2017 — May 2019' }],
+    roles: [{ title: 'Internal Operations', period: 'July 2017 — May 2019', timelineLabel: 'Operations' }],
   },
   {
     number: '04',

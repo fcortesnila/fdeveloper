@@ -108,7 +108,16 @@ describe('portfolio routes', () => {
 
     expect(window.location.hash).toBe('#/experience')
     expect(screen.getByRole('heading', { name: /different systems/i })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: /RBC Wealth management/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /RBC Wealth Management/i })).toBeInTheDocument()
+    expect(screen.getByText(/Nearly five years in enterprise software roles/)).toBeInTheDocument()
+
+    const careerTimeline = within(screen.getByRole('region', { name: /Career timeline/ }))
+    const milestones = careerTimeline.getByRole('list', { name: 'Career milestones' })
+    expect(within(milestones).getAllByRole('listitem')).toHaveLength(4)
+    expect(milestones).toHaveTextContent('Operations')
+    expect(milestones).toHaveTextContent('Electronics infrastructure')
+    expect(milestones).toHaveTextContent('Frontend development')
+    expect(milestones).toHaveTextContent('Full-stack development')
   })
 
   it('explains the engineering-to-software connection with a concrete project example', () => {

@@ -122,6 +122,47 @@
 .project-detail-aside li{padding:6px 8px;border:1px solid #3a493b;color:#c0d3bd;font-family:var(--mono);font-size:9px}
 .project-detail-aside .project-link{margin-top:22px;padding-top:0}
 .project-detail-link{margin-top:16px;padding-top:0}
+
+.experience-row{grid-template-columns:55px 1.1fr 1.25fr}
+.career-timeline{margin:0 0 38px;padding:18px 20px 20px;border:1px solid #526052;background:#19251c}
+.career-timeline .section-kicker{margin-bottom:0;font-size:9px}
+.career-timeline .section-kicker span{font-size:9px}
+.career-timeline-track{display:block;width:100%;height:auto;overflow:visible}
+.career-pcb-trace{fill:none;stroke:#78977a;stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1;stroke-linecap:square;stroke-linejoin:miter;animation:career-path-draw 1.5s ease-out forwards}
+.career-pcb-main-trace{stroke:#a8c47b;stroke-width:3}
+.career-pcb-branch-trace{animation-delay:.15s}
+.career-pcb-pad-group{opacity:0;transform-box:fill-box;transform-origin:center;animation:career-node-appear .4s ease-out forwards}
+.career-pcb-pad{fill:#19251c;stroke:#d4e58e;stroke-width:3}
+.career-pcb-pad-hole,.career-pcb-via-hole{fill:#d4e58e}
+.career-pcb-via circle:first-child{fill:#19251c;stroke:#78977a;stroke-width:2}
+.career-pcb-pad-group-1{animation-delay:.3s}
+.career-pcb-pad-group-2{animation-delay:.55s}
+.career-pcb-pad-group-3{animation-delay:.8s}
+.career-pcb-pad-group-4{animation-delay:1.05s}
+.career-timeline-milestones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:0;padding:0;list-style:none}
+.career-timeline-milestones li{min-width:0;padding-left:13px;border-left:1px solid #526052}
+.career-timeline-index{display:block;margin-bottom:7px;color:#a8c47b;font-family:var(--mono);font-size:9px}
+.career-timeline-milestones strong{display:block;color:#e2e7da;font-size:12px;font-weight:600;line-height:1.4}
+.career-timeline-meta{display:block;margin-top:5px;color:#a4afa0;font-size:10px;line-height:1.55}
+@keyframes career-path-draw{to{stroke-dashoffset:0}}
+@keyframes career-node-appear{from{opacity:0;transform:scale(.65)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.career-pcb-trace{animation:none;stroke-dashoffset:0}.career-pcb-pad-group{animation:none;opacity:1;transform:none}}
+
+@media(max-width:900px){.experience-row{grid-template-columns:35px 1fr 1.25fr}}
+@media(max-width:620px){
+  .experience-row{grid-template-columns:27px minmax(0,1fr)}
+  .career-timeline{margin-bottom:30px;padding:15px 14px}
+  .career-timeline .section-kicker{display:block;line-height:1.6}
+  .career-timeline .section-kicker span{display:block;margin-left:0}
+  .career-timeline-track{display:none}
+  .career-timeline-milestones{grid-template-columns:1fr;gap:19px}
+  .career-timeline-milestones li{position:relative;padding:0 0 0 30px;border:0}
+  .career-timeline-milestones li::before{position:absolute;top:1px;left:2px;width:14px;height:14px;border:2px solid #78977a;border-radius:50%;background:radial-gradient(circle,#d4e58e 0 1px,#19251c 1.5px);content:""}
+  .career-timeline-milestones li:not(:last-child)::after{position:absolute;top:8px;bottom:-25px;left:8px;width:2px;background:#78977a;content:""}
+  .career-timeline-index{margin-bottom:4px}
+  .career-timeline-milestones strong{font-size:11px}
+  .career-timeline-meta{font-size:9px}
+}
 .avian-screenshot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:14px;padding:18px;background:#0d1712}
 .avian-screenshot-grid figure{min-width:0;margin:0}
 .avian-screenshot-grid img{display:block;width:100%;height:auto;border:1px solid #354538}
